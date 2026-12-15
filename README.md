@@ -21,6 +21,18 @@ Daily Diet is a Chrome extension that uses Gemini 3.1 Flash-Lite to estimate dai
 - The prompt asks Gemini to estimate maintenance using Mifflin–St Jeor with a sedentary activity multiplier of 1.2. Plans cover ages 19–78 and estimated maintenance from 1,200 to 5,000 kcal/day.
 - The extension buffers the Gemini response stream, then parses the completed JSON and validates the required keys, field types, and meal structure.
 - Invalid responses get one retry with corrective feedback. A valid plan is displayed as breakfast, lunch, snack, dinner, and daily totals.
+- The extension varies the cuisine inspiration and asks Gemini to avoid dishes from the previous plan. The last cuisine and dish names are stored locally.
 - Calories, portions, and macros are model estimates. The validator checks the JSON structure and displays the calorie estimate and daily totals as supplied by the model.
 
-See [example-plan.json](example-plan.json) for the response format and [benchmark.md](benchmark.md) for the Gemini and Qwen comparison.
+See [example-plan.json](example-plan.json) for the response format.
+
+## Benchmark
+
+Both models received the same 10 sample profiles and JSON schema, with one request per profile and no retries. Qwen ran locally on an M1 GPU. These runs used the original prompt before menu variation was added.
+
+| Model | Requests | Valid JSON | Schema passes | Schema failures | Median latency | Estimated API cost |
+|---|---:|---:|---:|---:|---:|---:|
+| Gemini 3.1 Flash-Lite | 10 | 10/10 | 10/10 | 0 | 3.22 s | $0.011959 |
+| Qwen3 0.6B (local) | 10 | 10/10 | 10/10 | 0 | 5.47 s | $0.00 |
+
+See [benchmark.md](benchmark.md) for per-run latency and cost, including how the Gemini estimate was calculated.

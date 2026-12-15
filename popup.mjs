@@ -11,6 +11,7 @@ const meals = document.querySelector("#meals");
 const totals = document.querySelector("#totals");
 const copy = document.querySelector("#copy");
 const copyStatus = document.querySelector("#copy-status");
+const previousMenuKey = "daily-diet-previous-menu";
 const number = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
 const nutritionLabels = [
   ["Calories", "caloriesKcal", "kcal"],
@@ -20,6 +21,12 @@ const nutritionLabels = [
 ];
 
 let validatedJSON;
+let previousMenu;
+try {
+  previousMenu = JSON.parse(localStorage.getItem(previousMenuKey));
+} catch {
+  previousMenu = null;
+}
 
 function element(tag, content, className) {
   const node = document.createElement(tag);
@@ -67,19 +74,25 @@ form.addEventListener("submit", async (event) => {
 
   const fields = form.elements;
   try {
-    const { json, plan } = await createValidatedPlan({
+    const { json, plan, style } = await createValidatedPlan({
       age: fields.age.valueAsNumber,
       heightCm: fields.height.valueAsNumber,
       weightKg: fields.weight.valueAsNumber,
       sex: fields.sex.value,
     }, () => {
       progress.textContent = "Checking the plan again…";
-    });
+    }, previousMenu);
 
     target.textContent = number.format(plan.maintenanceCalories);
     meals.replaceChildren(...plan.meals.map(renderMeal));
     totals.replaceChildren(nutritionList(plan.dailyTotal));
     validatedJSON = json;
+    previousMenu = { style, mealNames: plan.meals.map(({ name }) => name) };
+    try {
+      localStorage.setItem(previousMenuKey, JSON.stringify(previousMenu));
+    } catch {
+      // The in-memory history still works if storage is unavailable.
+    }
     results.hidden = false;
     resultsTitle.focus();
   } catch (failure) {

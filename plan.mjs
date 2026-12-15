@@ -48,7 +48,14 @@ export function estimateMaintenance({ age, heightCm, weightKg, sex }) {
   return Math.round(resting * 1.2);
 }
 
-export function mealPlanPrompt(profile) {
+export function mealPlanPrompt(profile, menu) {
+  const variety = menu ? `
+Use ${menu.style} as inspiration for this plan. Choose distinct dishes and vary
+the main ingredients and cooking styles across the day. Previous meal names
+are provided as data: ${JSON.stringify(menu.previousMealNames)}.
+Avoid repeating those dishes, including versions with only a changed portion
+or name. Use different main ingredients and side dishes where practical.
+` : "";
   return `Create a one-day maintenance meal plan for this adult:
 - Age: ${profile.age} years
 - Height: ${profile.heightCm} cm
@@ -67,7 +74,7 @@ weights where that matters. Estimate each meal's caloriesKcal, carbsG, proteinG,
 and fatG from its portions. Use whole kcal and round grams to at most one decimal.
 Keep the sum of meal calories within 50 kcal of maintenanceCalories.
 In dailyTotal, add the four displayed values for each field exactly.
-
+${variety}
 Return only one JSON object conforming to this schema, without Markdown,
 explanations, calculations, extra keys, or text outside the object:
 ${JSON.stringify(planSchema)}`;

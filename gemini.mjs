@@ -2,6 +2,14 @@ import { estimateMaintenance, mealPlanPrompt, planSchema, validatePlanJSON } fro
 
 const model = "gemini-3.1-flash-lite";
 const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`;
+const menuStyles = [
+  "Mediterranean home cooking",
+  "South Asian home cooking",
+  "Mexican home cooking",
+  "Japanese home cooking",
+  "Caribbean home cooking",
+  "Middle Eastern home cooking",
+];
 
 class InvalidResponse extends Error {}
 
@@ -83,20 +91,25 @@ async function requestPlan(apiKey, prompt) {
   return readStream(response);
 }
 
-export async function createValidatedPlan(profile, onRetry) {
+export async function createValidatedPlan(profile, onRetry, previousMenu) {
   const maintenanceCalories = estimateMaintenance(profile);
   if (maintenanceCalories < 1200 || maintenanceCalories > 5000) {
     throw new Error(`Estimated maintenance is ${maintenanceCalories} kcal/day. Plans are available for estimates from 1,200 to 5,000 kcal/day.`);
   }
 
   const apiKey = await readApiKey();
-  const prompt = mealPlanPrompt(profile);
+  const styles = menuStyles.filter((style) => style !== previousMenu?.style);
+  const style = styles[Math.floor(Math.random() * styles.length)];
+  const previousMealNames = Array.isArray(previousMenu?.mealNames)
+    ? previousMenu.mealNames.filter((name) => typeof name === "string").slice(0, 4)
+    : [];
+  const prompt = mealPlanPrompt(profile, { style, previousMealNames });
   let correction = "";
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const json = await requestPlan(apiKey, prompt + correction);
       try {
-        return { json, plan: validatePlanJSON(json) };
+        return { json, plan: validatePlanJSON(json), style };
       } catch (error) {
         throw new InvalidResponse(error.message);
       }
