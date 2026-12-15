@@ -36,3 +36,7 @@ Both models received the same 10 sample profiles and JSON schema, with one reque
 | Qwen3 0.6B (local) | 10 | 10/10 | 10/10 | 0 | 5.47 s | $0.00 |
 
 See [benchmark.md](benchmark.md) for per-run latency and cost, including how the Gemini estimate was calculated.
+
+## Tests
+
+Run `node --test` with Node.js 22 or newer. The tests use a dummy API key and mock every Gemini response.
