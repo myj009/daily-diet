@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Diet</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <h1>Daily Diet</h1>
+    <p>Maintenance calories and a four-meal plan</p>
+  </header>
+  <main>
+    <form id="profile">
+      <div class="fields">
+        <label>Age <span>years</span>
+          <input name="age" type="number" min="19" max="78" step="1" required>
+        </label>
+        <label>Height <span>cm</span>
+          <input name="height" type="number" min="120" max="230" step="0.1" required>
+        </label>
+        <label>Weight <span>kg</span>
+          <input name="weight" type="number" min="35" max="300" step="0.1" required>
+        </label>
+        <label>Gender <span>for calculation</span>
+          <select name="sex" required>
+            <option value="">Select a formula</option>
+            <option value="female">Female formula</option>
+            <option value="male">Male formula</option>
+          </select>
+        </label>
+      </div>
+      <p class="note">The equation uses sex-specific formulas and assumes little or no exercise. For adults ages 19–78.</p>
+      <p class="note">Your inputs are sent to Google Gemini to generate the plan.</p>
+      <button type="submit" class="primary">Generate meal plan</button>
+    </form>
+    <p id="progress" class="note" role="status" hidden></p>
+    <p id="error" class="error" role="alert" hidden></p>
+    <section id="results" aria-labelledby="results-title" hidden>
+      <div class="estimate">
+        <h2 id="results-title" tabindex="-1">Estimated maintenance</h2>
+        <p><strong id="target"></strong> kcal/day</p>
+      </div>
+      <ol id="meals" aria-label="Four meals"></ol>
+      <section class="day-total" aria-labelledby="total-title">
+        <h2 id="total-title">Daily total</h2>
+        <div id="totals"></div>
+      </section>
+      <div class="result-footer">
+        <p class="note">Gemini’s portions and nutrition are estimates.</p>
+        <button type="button" id="copy">Copy JSON</button>
+      </div>
+      <p id="copy-status" class="note" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

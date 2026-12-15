@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Daily Diet",
+  "version": "1.1.0",
+  "description": "Generate a four-meal maintenance plan with Gemini.",
+  "action": {
+    "default_title": "Daily Diet",
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'self' https://generativelanguage.googleapis.com;"
+  },
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*"
+  ]
+}

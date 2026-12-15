@@ -1,0 +1,119 @@
+{
+  "maintenanceCalories": 2039,
+  "meals": [
+    {
+      "slot": "Breakfast",
+      "name": "Banana and peanut butter oats",
+      "ingredients": [
+        {
+          "food": "Rolled oats (dry)",
+          "grams": 60
+        },
+        {
+          "food": "Banana",
+          "grams": 100
+        },
+        {
+          "food": "Plain nonfat Greek yogurt",
+          "grams": 150
+        },
+        {
+          "food": "Peanut butter",
+          "grams": 18
+        }
+      ],
+      "nutrition": {
+        "caloriesKcal": 511,
+        "carbsG": 72.7,
+        "proteinG": 28.8,
+        "fatG": 13.9
+      }
+    },
+    {
+      "slot": "Lunch",
+      "name": "Chicken and broccoli rice bowl",
+      "ingredients": [
+        {
+          "food": "Chicken breast (cooked)",
+          "grams": 145
+        },
+        {
+          "food": "White rice (cooked)",
+          "grams": 182
+        },
+        {
+          "food": "Broccoli (cooked)",
+          "grams": 125
+        },
+        {
+          "food": "Olive oil",
+          "grams": 10
+        }
+      ],
+      "nutrition": {
+        "caloriesKcal": 608,
+        "carbsG": 60.3,
+        "proteinG": 52.9,
+        "fatG": 16.3
+      }
+    },
+    {
+      "slot": "Snack",
+      "name": "Blueberry yogurt with almonds",
+      "ingredients": [
+        {
+          "food": "Plain nonfat Greek yogurt",
+          "grams": 188
+        },
+        {
+          "food": "Blueberries",
+          "grams": 103
+        },
+        {
+          "food": "Almonds",
+          "grams": 23
+        }
+      ],
+      "nutrition": {
+        "caloriesKcal": 303,
+        "carbsG": 26.7,
+        "proteinG": 24.8,
+        "fatG": 12.5
+      }
+    },
+    {
+      "slot": "Dinner",
+      "name": "Salmon with baked potato and green beans",
+      "ingredients": [
+        {
+          "food": "Salmon (cooked)",
+          "grams": 145
+        },
+        {
+          "food": "Potato (baked)",
+          "grams": 242
+        },
+        {
+          "food": "Green beans (cooked)",
+          "grams": 126
+        },
+        {
+          "food": "Olive oil",
+          "grams": 5
+        }
+      ],
+      "nutrition": {
+        "caloriesKcal": 612,
+        "carbsG": 61.3,
+        "proteinG": 40.5,
+        "fatG": 23.6
+      }
+    }
+  ],
+  "dailyTotal": {
+    "caloriesKcal": 2034,
+    "carbsG": 221,
+    "proteinG": 147,
+    "fatG": 66.3
+  }
+}
